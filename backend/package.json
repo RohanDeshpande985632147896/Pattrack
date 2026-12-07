@@ -1,0 +1,39 @@
+{
+  "name": "pattrack-backend",
+  "version": "1.0.0",
+  "description": "Emergency Ambulance & Patient Assistance Backend API with Socket.IO, PostgreSQL/PostGIS, and Supabase",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node scripts/initDatabase.js",
+    "db:seed": "node scripts/seedDatabase.js",
+    "db:migrate": "node scripts/runMigrations.js",
+    "db:setup:prod": "node scripts/setupManagedDb.js",
+    "db:backup": "node scripts/backupDatabase.js",
+    "pg:init": "node scripts/postgres/initPgDb.js --apply",
+    "pg:verify": "node scripts/postgres/verifyPgSchema.js",
+    "rto:verify": "node scripts/verifyRtoOfficer.js",
+    "platform:bootstrap": "node scripts/bootstrapPlatformAdmin.js",
+    "hospitals:seed:badlapur": "node scripts/seedVerifiedBadlapurHospitals.js",
+    "test:phase1": "node scripts/testPhase1Complete.js",
+    "test:phase2": "node scripts/testPhase2E2E.js",
+    "test:rto-redesign": "node scripts/testRtoPortalRedesignSuite.js",
+    "test:master": "node scripts/testMasterFixesSuite.js",
+    "test:pg": "node scripts/testPgFullSuite.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.3",
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.1",
+    "uuid": "^14.0.3"
+  }
+}

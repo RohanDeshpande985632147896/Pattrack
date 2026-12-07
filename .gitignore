@@ -1,0 +1,42 @@
+﻿# Environment files and secrets
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+!**/.env.*.example
+
+# Dependencies
+**/node_modules/
+
+# Private uploads and backups
+backups/
+**/secure_uploads/
+**/private_uploads/
+
+# Build output
+**/dist/
+**/build/
+**/coverage/
+**/.expo/
+**/.gradle/
+
+# Android release artifacts and signing files
+**/*.apk
+**/*.aab
+**/*.jks
+**/*.keystore
+**/*.p12
+**/*.pfx
+
+# Private keys and certificates
+**/*.pem
+**/*.key
+
+# Logs and local databases
+**/*.log
+**/*.sqlite
+**/*.sqlite3
+
+# Operating system files
+.DS_Store
+Thumbs.db

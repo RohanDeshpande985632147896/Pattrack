@@ -1,0 +1,36 @@
+services:
+  pattrack-api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: pattrack-api
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env
+    ports:
+      - "5000:5000"
+    volumes:
+      - pattrack_secure_uploads:/var/data/pattrack/secure_uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  pattrack-rto-portal:
+    build:
+      context: ../rto-portal
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-https://api.your-pattrack-domain.com/api}
+        VITE_SOCKET_BASE_URL: ${VITE_SOCKET_BASE_URL:-https://api.your-pattrack-domain.com}
+    container_name: pattrack-rto-portal
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      pattrack-api:
+        condition: service_healthy
+
+volumes:
+  pattrack_secure_uploads:

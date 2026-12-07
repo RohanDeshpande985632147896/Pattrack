@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Pattrack Emergency",
+    "slug": "pattrack-ambulance",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F172A"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.pattrack.emergency",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Pattrack needs your high-accuracy GPS coordinates to dispatch emergency ambulances immediately upon pressing SOS.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Pattrack ambulance drivers require background location sharing during active emergency dispatches so patients and RTO officers can track the ambulance.",
+        "UIBackgroundModes": [
+          "location",
+          "remote-notification"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.pattrack.emergency",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0F172A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "POST_NOTIFICATIONS",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Pattrack to use your location for emergency ambulance dispatch and live tracking."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#DC2626"
+        }
+      ],
+      "expo-sqlite",
+      "expo-secure-store",
+      "./plugins/withAndroidLanTestConfig"
+    ],
+    "extra": {
+      "apiUrl": ""
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
